@@ -6,7 +6,9 @@ const WA="923280357579",MAIL="hmadil10511@gmail.com",FREE=5000,SHIP=250;
 const CITIES=["Lahore","Karachi","Islamabad","Rawalpindi","Faisalabad","Multan","Peshawar","Quetta","Sialkot","Gujranwala","Hyderabad","Other"];
 let cart=load("vayro_cart",[]),wish=load("vayro_wish",[]),sel={},f={};
 const P=id=>PRODUCTS.find(p=>p.id===+id);
-const sub=()=>cart.reduce((s,c)=>s+P(c.id).price*c.qty,0);
+cart=Array.isArray(cart)?cart.filter(c=>c&&P(c.id)&&Number.isFinite(+c.qty)&&+c.qty>0).map(c=>({id:+c.id,qty:Math.floor(+c.qty),size:c.size||P(c.id).sizes[0],color:c.color||P(c.id).colors[0]})):[];
+wish=Array.isArray(wish)?[...new Set(wish.filter(id=>P(id)).map(Number))]:[];
+const sub=()=>cart.reduce((s,c)=>{const p=P(c.id);return p?s+p.price*c.qty:s},0);
 const bg=(p,i)=>p.image&&p.image[i]?"background-image:url('"+p.image[i]+"')":"background-color:"+p.color+(i?";filter:brightness("+(1+i*.18)+")":"");
 function card(p){const w=wish.includes(p.id);
  return '<article class="card"><a class="thumb-link" href="#product-'+p.id+'"><div class="thumb" style="'+bg(p,0)+'" role="img" aria-label="'+p.name+' (sample image)">'+(p.image[0]?"":"V")+'</div></a>'+
