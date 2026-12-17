@@ -12,7 +12,7 @@ const sub=()=>cart.reduce((s,c)=>{const p=P(c.id);return p?s+p.price*c.qty:s},0)
 const bg=(p,i)=>p.image&&p.image[i]?"background-image:url('"+p.image[i]+"')":"background-color:"+p.color+(i?";filter:brightness("+(1+i*.18)+")":"");
 function card(p){const w=wish.includes(p.id);
  return '<article class="card"><a class="thumb-link" href="#product-'+p.id+'"><div class="thumb" style="'+bg(p,0)+'" role="img" aria-label="'+p.name+' (sample image)">'+(p.image[0]?"":"V")+'</div></a>'+
- (p.tag?'<span class="badge">'+p.tag+'</span>':"")+'<button class="wish" data-wish="'+p.id+'" aria-pressed="'+w+'">'+(w?"Saved":"Save")+'</button>'+
+ (p.tag?'<span class="badge'+(p.tag==="Sale"?" badge-sale":"")+'">'+p.tag+'</span>':"")+'<button class="wish" data-wish="'+p.id+'" aria-pressed="'+w+'">'+(w?"Saved":"Save")+'</button>'+
  '<h3><a href="#product-'+p.id+'">'+p.name+'</a></h3><p class="cat">'+p.category+' · In stock</p><p class="price">'+pkr(p.price)+(p.old?'<s>'+pkr(p.old)+'</s>':"")+'</p>'+
  '<button class="btn" data-add="'+p.id+'">Add to cart</button></article>'}
 const grid=l=>l.length?'<div class="grid">'+l.map(card).join("")+'</div>':'<p class="note">No products match. Try clearing a filter.</p>';
