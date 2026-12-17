@@ -43,7 +43,7 @@ h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:700}
 .card .btn{width:100%;padding:11px}
 .split{display:grid;grid-template-columns:1fr 1fr}
 .tile{min-height:56vh;display:flex;align-items:flex-end;padding:var(--pad);text-decoration:none;color:var(--white);font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:700}
-.tile-men{background:#2b2b2b}.tile-women{background:#8a7f72}
+.tile-men{background:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.55)),url("images/heavyweight-hoodie.svg") center/cover #2b2b2b}.tile-women{background:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.5)),url("images/linen-blend-kurta.svg") center/cover #8a7f72}
 .tile:hover span{text-decoration:underline;text-underline-offset:8px}
 .promo{background:var(--black);color:var(--white);padding:clamp(40px,7vw,96px) var(--pad);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .about p{max-width:60ch;margin-top:16px;font-size:1.1rem;color:var(--dark)}
@@ -106,3 +106,10 @@ cite{display:block;margin-top:8px;font-size:.85rem;color:var(--dark);font-style:
 .msg{background:var(--white);padding:20px;border-left:4px solid var(--black);margin:16px 0}
 .err{color:#a00;font-size:.85rem}
 @media(max-width:768px){.pdp,.cols{grid-template-columns:1fr}.nav a{padding:12px 0}}
+
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:28px var(--pad);border-top:1px solid var(--grey);border-bottom:1px solid var(--grey);background:var(--white)}
+.trust strong{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem;margin-bottom:4px}
+.trust span{color:var(--dark);font-size:.92rem}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:25;background:#128c4a;color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.wa-float:hover{background:#0e733d}
+@media(max-width:768px){.trust{grid-template-columns:1fr}.wa-float{right:12px;bottom:12px;padding:12px 17px}}
