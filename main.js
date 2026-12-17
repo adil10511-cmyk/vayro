@@ -78,3 +78,48 @@ $("cartBtn").onclick=()=>openCart(true);$("closeCart").onclick=$("overlay").oncl
 $("menuBtn").onclick=()=>{const o=$("nav").classList.toggle("on");$("menuBtn").setAttribute("aria-expanded",o)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")openCart(false)});
 window.addEventListener("hashchange",route);renderCart();route();
+
+/* VAYRO premium motion: reveal, soft 3D tilt (desktop only), floating buttons.
+   Pure enhancement — shop/cart/checkout work exactly as before without it. */
+(function(){
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const io=("IntersectionObserver" in window&&!reduced)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -6% 0px"}):null;
+  function tilt(card){
+    const th=card.querySelector(".thumb"); if(!th||th.dataset.tilt)return; th.dataset.tilt=1;
+    let raf=0;
+    card.addEventListener("pointermove",e=>{
+      if(e.pointerType!=="mouse")return;
+      const r=th.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      cancelAnimationFrame(raf);
+      raf=requestAnimationFrame(()=>{th.style.transform="rotateY("+(x*9).toFixed(2)+"deg) rotateX("+(-y*8).toFixed(2)+"deg) translateY(-8px) scale(1.015)"});
+    });
+    card.addEventListener("pointerleave",()=>{cancelAnimationFrame(raf);th.style.transform=""});
+  }
+  function enhance(root){
+    (root||document).querySelectorAll(".card,.tile,.section-head,blockquote,.trust>div,.promo h2,.about h2,.about p,.gallery .thumb,.sum").forEach((el,i)=>{
+      if(el.dataset.rv)return; el.dataset.rv=1;
+      if(io){el.classList.add("rv");el.style.transitionDelay=((i%4)*90)+"ms";io.observe(el);
+        setTimeout(()=>el.classList.add("in"),2600);} /* never leave content hidden */
+    });
+    if(fine&&!reduced)(root||document).querySelectorAll(".card").forEach(tilt);
+  }
+  const view=$("view");
+  new MutationObserver(()=>{enhance(view);
+    view.classList.remove("page-in"); void view.offsetWidth; view.classList.add("page-in");
+  }).observe(view,{childList:true});
+  /* filter re-renders inside #list */
+  new MutationObserver(()=>enhance(view)).observe(view,{childList:true,subtree:true});
+  enhance(document);
+
+  const cf=$("cartFloat"),n=$("cartFloatN"),top=$("topBtn");
+  if(cf)cf.onclick=()=>openCart(true);
+  function sync(pulse){ if(!n)return; const v=$("cartCount").textContent;
+    if(n.textContent!==v){n.textContent=v;
+      if(pulse&&!reduced&&cf){cf.classList.remove("pulse");void cf.offsetWidth;cf.classList.add("pulse");
+        setTimeout(()=>cf.classList.remove("pulse"),750);}}}
+  sync(false);
+  new MutationObserver(()=>sync(true)).observe($("cartCount"),{childList:true,characterData:true,subtree:true});
+  if(top){top.onclick=()=>window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+    addEventListener("scroll",()=>top.classList.toggle("on",scrollY>650),{passive:true});}
+})();
