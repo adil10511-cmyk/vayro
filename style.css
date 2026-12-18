@@ -70,7 +70,7 @@ img{max-width:100%;display:block}
 
 .hero{position:relative;isolation:isolate;padding:clamp(84px,12vw,170px) var(--pad) clamp(70px,9vw,130px);text-align:center;color:var(--cream);background:radial-gradient(58% 46% at 50% 18%,rgba(255,154,122,.15) 0%,rgba(255,154,122,0) 62%),radial-gradient(120% 90% at 50% 115%,#214d3a 0%,var(--forest) 58%),linear-gradient(180deg,#1b4232,var(--forest))}
 .hero::after{content:"";position:absolute;inset:clamp(12px,2vw,24px);border:1px solid rgba(255,154,122,.28);pointer-events:none;z-index:-1}
-.hero::before{content:"The Winter Edit · Pakistan";display:block;font-size:.7rem;font-weight:600;letter-spacing:.42em;text-transform:uppercase;color:var(--coral-light);margin-bottom:clamp(28px,4vw,48px);animation:rise 1s var(--ease) both}
+.hero::before{content:"Clothing · Pakistan";display:block;font-size:.7rem;font-weight:600;letter-spacing:.42em;text-transform:uppercase;color:var(--coral-light);margin-bottom:clamp(28px,4vw,48px);animation:rise 1s var(--ease) both}
 .wordmark{font-family:var(--serif);font-weight:500;font-size:clamp(3.4rem,14vw,12rem);letter-spacing:.14em;padding-left:.14em;line-height:1;animation:rise 1.15s .08s var(--ease) both}
 .wordmark{color:#fbf5e8;text-shadow:0 18px 60px rgba(8,24,18,.5)}
 .wordmark::after{content:"";display:block;width:72px;height:1px;background:linear-gradient(90deg,transparent,var(--coral-soft),transparent);margin:clamp(30px,4vw,48px) auto 0}
@@ -158,7 +158,7 @@ cite{display:block;margin-top:20px;font-family:var(--sans);font-size:.7rem;font-
 .news{background:transparent;padding:calc(var(--space) - clamp(16px,3vw,40px)) var(--pad) var(--space);text-align:center}
 .news form{display:flex;gap:14px;margin:40px auto 0;flex-wrap:wrap;justify-content:center;max-width:640px}
 .news input{flex:1 1 260px;max-width:400px}
-.news .note{margin-top:18px}
+.news .note{margin:18px auto 30px}
 
 .footer{background:var(--from-shop) top/100% var(--fade) no-repeat,linear-gradient(180deg,var(--forest) 0%,#102a20 78%);color:#e6ecdd;padding:calc(var(--fade) + clamp(36px,5vw,60px)) var(--pad) 36px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:clamp(40px,6vw,90px)}
 .footer strong{font-family:var(--serif);font-weight:500;font-size:1.7rem;letter-spacing:.24em}
@@ -249,11 +249,23 @@ input,select,textarea{color-scheme:dark}
   .nav.on{display:flex;animation:rise .45s var(--ease) both}
   .nav a{padding:15px 0;border-bottom:1px solid rgba(255,154,122,.14);font-size:.8rem}
   #wishCount{display:none}
-  .announce{font-size:.6rem;letter-spacing:.16em;line-height:1.9}
-  .hero{padding:72px var(--pad) 64px}
-  .trust{grid-template-columns:1fr;gap:36px;padding:52px var(--pad) calc(var(--fade) + 32px)}
+  .announce{font-size:.62rem;letter-spacing:.14em;line-height:1.6;padding:9px var(--pad)}
+  .hero{padding:42px var(--pad) 38px}
+  .hero::before{margin-bottom:16px}
+  .wordmark::after{margin-top:18px}
+  .hero-row{margin-top:18px;gap:10px}
+  .hero-line{font-size:1.35rem}
+  .hero-sub{font-size:.95rem}
+  .hero-btns{margin-top:8px}
+  .hero-btns .btn{padding:14px 24px}
+  .trust{grid-template-columns:1fr;gap:14px;padding:28px var(--pad) calc(var(--fade) + 6px)}
+  .trust strong{font-size:1rem;margin-bottom:2px}
+  .trust strong::before{display:none}
+  .trust span{font-size:.88rem}
+  .trust+.section{padding-top:6px}
+  .section-head{margin-bottom:30px;gap:8px}
   .split{grid-template-columns:1fr;gap:18px}
-  .tile{min-height:46vh}
+  .tile{min-height:30vh;padding:28px}
   .footer{grid-template-columns:1fr;gap:44px;padding-bottom:116px}
   .pdp,.cols{grid-template-columns:1fr;gap:44px}
   .sum{position:static}
