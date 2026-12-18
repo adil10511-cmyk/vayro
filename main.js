@@ -17,13 +17,13 @@ function card(p){const w=wish.includes(p.id);
  '<a class="btn" href="#product-'+p.id+'">Choose size</a></article>'}
 const grid=l=>l.length?'<div class="grid">'+l.map(card).join("")+'</div>':'<p class="note">No products match. Try clearing a filter.</p>';
 const opts=(a,v)=>a.map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join("");
-function home(){return '<section class="hero"><h1 class="wordmark">VAYRO</h1><div class="hero-row"><p class="hero-line">Wear Your Identity.</p><p class="hero-sub">Clean cuts, honest fabrics, made for everyday life in Pakistan.</p><div class="hero-btns"><a class="btn" href="#men">Shop Men</a><a class="btn btn-light" href="#women">Shop Women</a></div></div></section>'+
+function home(){return '<section class="hero"><h1 class="wordmark">VAYRO</h1><div class="hero-row"><p class="hero-line">Wear Your Identity.</p><p class="hero-sub">Everyday clothes for men and women. Delivery all over Pakistan, Cash on Delivery.</p><div class="hero-btns"><a class="btn" href="#men">Shop Men</a><a class="btn btn-light" href="#women">Shop Women</a></div></div></section>'+
  '<section class="trust"><div><strong>Delivery all over Pakistan</strong><span>Karachi se Khyber tak, har city mein parcel bhejte hain.</span></div><div><strong>Cash on Delivery</strong><span>Paisa tab dein jab parcel mil jaye.</span></div><div><strong>Order on WhatsApp</strong><span><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">0328 0357579</a></span></div></section>'+
  '<section class="section"><div class="section-head"><h2>New Arrivals</h2><a href="#new">View all</a></div>'+grid(PRODUCTS.filter(p=>p.tag==="New"))+'</section>'+
  '<section class="split"><a href="#men" class="tile tile-men"><span>Men\'s Collection</span></a><a href="#women" class="tile tile-women"><span>Women\'s Collection</span></a></section>'+
  '<section class="section"><div class="section-head"><h2>Also in the collection</h2><a href="#shop">Shop all</a></div>'+grid(PRODUCTS.filter(p=>p.tag!=="New"))+'</section>'+
- '<section class="promo"><h2>Up to 20% off selected styles.</h2><a class="btn btn-light" href="#shop">Shop the sale</a></section>'+
- '<section class="section about"><h2>Made to be worn, not just photographed.</h2><p>VAYRO started with a simple idea: good basics should not cost a fortune. Pieces you can wear on repeat, with delivery all over Pakistan, right to your door.</p></section>'+
+ '<section class="promo"><h2>Up to 20% off two pieces</h2><p>Relaxed Cotton Shirt aur Everyday Wide Trousers par sale hai. Baqi prices wahi hain jo product par likhi hain.</p><a class="btn btn-light" href="#shop">Shop the sale</a></section>'+
+ '<section class="section about"><h2>A small collection, to start with</h2><p>Abhi aath pieces hain, men aur women dono ke liye. Tasveerein style images hain; asal stock ki photos aate hi in ki jagah le lein gi. Order WhatsApp par karein, paisa parcel milne par dein.</p></section>'+
  '<section class="news"><h2>New drops, seedha WhatsApp par.</h2><p class="note">Message karein, naye kapre aane par hum aap ko bata dein ge.</p><p><a class="btn" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Assalamualaikum VAYRO, mujhe new drops ki khabar chahiye.")+'" target="_blank" rel="noopener">WhatsApp par message karein</a></p></section>'}
 const TITLES={shop:"Shop All",men:"Men's Collection",women:"Women's Collection",new:"New Arrivals"};
 function filtered(v){let l=PRODUCTS.filter(p=>(v==="men"?p.category==="Men":v==="women"?p.category==="Women":v==="new"?p.tag==="New":true)&&
@@ -45,7 +45,7 @@ function checkout(){if(!cart.length)return '<section class="section"><h2>Checkou
  return '<section class="section"><div class="section-head"><h2>Checkout</h2></div><div class="cols"><form class="form" id="co" novalidate><label for="n">Full name</label><input id="n" required autocomplete="name"><label for="ph">Phone (03XXXXXXXXX)</label><input id="ph" inputmode="numeric" placeholder="03001234567" required autocomplete="tel"><label for="ad">Delivery address</label><textarea id="ad" rows="3" required></textarea><label for="ct">City (delivery all over Pakistan)</label><input id="ct" list="cities" required placeholder="Apni city likhein" autocomplete="address-level2"><datalist id="cities">'+CITIES.filter(c=>c!=="Other").map(c=>'<option value="'+c+'">').join("")+'</datalist><label for="pc">Postal code (optional)</label><input id="pc" inputmode="numeric"><strong>Payment: Cash on Delivery</strong><p class="note">Delivery all over Pakistan. No online payment. You pay the rider when your parcel arrives. Help on WhatsApp: 0328 0357579.</p><p class="err" id="err" role="alert"></p><button class="btn" type="submit">Send order on WhatsApp</button></form>'+
  '<div class="sum"><h3>Order summary</h3>'+cart.map(c=>'<p>'+c.qty+' × '+P(c.id).name+' ('+c.size+', '+c.color+')</p>').join("")+'<p class="total">Subtotal <span>'+pkr(s)+'</span></p><p class="total">Delivery <span>'+(d?pkr(d):"Free")+'</span></p><p class="total">Total <span>'+pkr(s+d)+'</span></p></div></div></section>'}
 function done(){return '<section class="section page"><h2>Order message ready</h2><div class="msg">WhatsApp should now be open with your order. <strong>Press Send there.</strong> Your order is confirmed only after VAYRO replies to you.</div><a class="btn" href="#home">Back to home</a></section>'}
-const about=()=>'<section class="section page"><h2>About VAYRO</h2><p>VAYRO is a Pakistani fashion label for people who like clean, simple clothes. We keep designs minimal, fabrics honest and prices fair.</p><p>We offer delivery all over Pakistan with Cash on Delivery. Questions? WhatsApp us on 0328 0357579.</p><a class="btn" href="#contact">Contact us</a></section>';
+const about=()=>'<section class="section page"><h2>About VAYRO</h2><p>VAYRO is a small clothing store in Pakistan, starting with eight everyday pieces for men and women. Product pictures are style images for now, and real stock photos will replace them.</p><p>We offer delivery all over Pakistan with Cash on Delivery. Questions? WhatsApp us on 0328 0357579.</p><a class="btn" href="#contact">Contact us</a></section>';
 const contact=()=>'<section class="section page"><h2>Contact us</h2><p><strong>Delivery all over Pakistan</strong> &middot; Cash on Delivery</p><p>Phone / WhatsApp: <a href="tel:+923280357579">0328 0357579</a><br><a class="btn" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Assalamualaikum VAYRO, mujhe order karna hai.")+'" target="_blank" rel="noopener">Chat on WhatsApp</a><br><br>Email: <a href="mailto:'+MAIL+'">'+MAIL+'</a></p><form class="form" id="cf"><label for="cn">Your name</label><input id="cn" required><label for="cm">Message</label><textarea id="cm" rows="4" required></textarea><button class="btn" type="submit">Send by email</button></form><p class="note">This opens your email app with the message ready to send.</p></section>';
 function route(){const h=(location.hash||"#home").slice(1);let v;
  if(TITLES[h])v=shop(h);else if(h.startsWith("product-"))v=product(h.slice(8));else v=({home,wishlist,checkout,done,about,contact}[h]||home)();
@@ -89,14 +89,14 @@ window.addEventListener("hashchange",route);renderCart();route();
       if(e.pointerType!=="mouse")return;
       const r=th.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
       cancelAnimationFrame(raf);
-      raf=requestAnimationFrame(()=>{th.style.transform="rotateY("+(x*9).toFixed(2)+"deg) rotateX("+(-y*8).toFixed(2)+"deg) translateY(-8px) scale(1.015)"});
+      raf=requestAnimationFrame(()=>{th.style.transform="rotateY("+(x*4).toFixed(2)+"deg) rotateX("+(-y*3.5).toFixed(2)+"deg) translateY(-4px)"});
     });
     card.addEventListener("pointerleave",()=>{cancelAnimationFrame(raf);th.style.transform=""});
   }
   function enhance(root){
     (root||document).querySelectorAll(".card,.tile,.section-head,blockquote,.trust>div,.promo h2,.about h2,.about p,.gallery .thumb,.sum").forEach((el,i)=>{
       if(el.dataset.rv)return; el.dataset.rv=1;
-      if(io){el.classList.add("rv");el.style.transitionDelay=((i%4)*90)+"ms";io.observe(el);
+      if(io){el.classList.add("rv");el.style.transitionDelay=((i%4)*60)+"ms";io.observe(el);
         setTimeout(()=>el.classList.add("in"),2600);} /* never leave content hidden */
     });
     if(fine&&!reduced)(root||document).querySelectorAll(".card").forEach(tilt);
